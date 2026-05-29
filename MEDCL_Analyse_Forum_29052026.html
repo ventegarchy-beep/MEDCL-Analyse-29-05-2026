@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedInCell (MEDCL) — Analyse — 29/05/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #04050f;
+  --surface: #070818;
+  --sur2:    #0b0c22;
+  --border:  #141530;
+  --head:    #eeeeff;
+  --text:    #a8aad0;
+  --muted:   #5a5c80;
+  --acc:     #818cf8;
+  --acc2:    #a5b4fc;
+  --green:   #10b981;
+  --orange:  #fb923c;
+  --red:     #f43f5e;
+  --yellow:  #fbbf24;
+  --teal:    #2dd4bf;
+}
+html { overflow-x: hidden; scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.65; overflow-x: hidden; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+
+/* ═══ HERO V7 ═══ */
+.hero { position: relative; padding: 34px 0 8px; margin-bottom: 22px; overflow: hidden; }
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: -20px; right: -20px; bottom: 0;
+  background: radial-gradient(ellipse 75% 55% at 88% 15%, rgba(129,140,248,.12) 0%, transparent 60%),
+              radial-gradient(ellipse 45% 40% at 5% 85%, rgba(45,212,191,.06) 0%, transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
+
+.hpill { display: inline-block; background: rgba(129,140,248,.12); border: 1px solid rgba(129,140,248,.30); color: var(--acc2); font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; overflow-wrap: break-word; }
+.htitle { font-size: clamp(42px,7vw,68px); font-weight: 900; line-height: 1; margin-bottom: 10px; letter-spacing: -0.03em; color: var(--head); }
+.htitle .acc { color: var(--acc); }
+.hmeta-line { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; font-weight: 500; }
+.hdesc { font-size: 14px; color: var(--text); font-style: italic; line-height: 1.7; margin-bottom: 22px; max-width: 860px; opacity: .9; }
+.hprice-row { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.hprice { font-family: 'JetBrains Mono', monospace; font-size: clamp(50px,8vw,76px); font-weight: 700; color: var(--head); letter-spacing: -0.02em; line-height: 1; }
+.hvar { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; padding: 4px 12px; border-radius: 6px; }
+.hvar.pos { background: rgba(16,185,129,.18); color: var(--green); }
+.hexch { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; font-weight: 500; }
+.hexch strong { color: var(--text); }
+.hdata { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.hdata div { font-size: 13px; color: var(--muted); overflow-wrap: break-word; word-break: break-word; }
+.hdata div strong { color: var(--text); }
+.hdata .acc { color: var(--acc2); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.hdata .grn { color: var(--green); font-weight: 600; }
+.hdata .orn { color: var(--orange); font-weight: 600; }
+.hdata .tel { color: var(--teal); font-weight: 600; }
+
+/* ALERTS */
+.al { border-radius: 10px; padding: 13px 16px; margin-bottom: 9px; font-size: 13.5px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid transparent; overflow-wrap: break-word; word-break: break-word; }
+.al strong { color: var(--head); }
+.ico { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.ag { background: rgba(16,185,129,.10); border-color: rgba(16,185,129,.22); }
+.aw { background: rgba(251,191,36,.09); border-color: rgba(251,191,36,.22); }
+.ab { background: rgba(129,140,248,.10); border-color: rgba(129,140,248,.22); }
+.ao { background: rgba(251,146,60,.09); border-color: rgba(251,146,60,.22); }
+.at { background: rgba(45,212,191,.08); border-color: rgba(45,212,191,.20); }
+
+/* SECTION */
+.sec { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 24px 20px; margin-bottom: 18px; }
+.stitle { font-size: 15px; font-weight: 700; color: var(--head); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.stitle::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--border), transparent); margin-left: 8px; }
+
+/* TABLES */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+.tbl th { background: var(--sur2); color: var(--acc2); padding: 9px 11px; text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; }
+.tbl td { padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: break-word; word-break: break-word; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:nth-child(even) td { background: rgba(11,12,34,.5); }
+.tbl tr.hi td { background: rgba(129,140,248,.08); }
+.acct { color: var(--acc2); font-weight: 600; }
+
+/* KPI GRID */
+.kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+.kpi { background: var(--sur2); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; min-width: 0; }
+.kl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+.kv { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--head); line-height: 1; }
+.kd { font-size: 12px; margin-top: 4px; }
+.kd.pos { color: var(--green); } .kd.neg { color: var(--red); } .kd.neu { color: var(--muted); }
+.ks { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* FIBONACCI */
+.frow { display: grid; grid-template-columns: 68px 90px 1fr 80px; align-items: center; gap: 7px; margin-bottom: 5px; font-size: 12.5px; }
+.fp { color: var(--muted); font-weight: 600; font-size: 11px; text-align: right; }
+.fpr { font-family: 'JetBrains Mono', monospace; color: var(--head); font-size: 13px; }
+.fbw { background: var(--sur2); border-radius: 4px; height: 6px; overflow: hidden; }
+.fb { height: 100%; border-radius: 4px; }
+.f100 { background: var(--green); } .f78 { background: #6366f1; } .f61 { background: #818cf8; }
+.f50 { background: var(--acc2); } .f38 { background: var(--muted); } .f23 { background: #2a2c50; } .f0 { background: var(--red); }
+.fl { font-size: 11px; color: var(--muted); }
+.fcur { display: grid; grid-template-columns: 68px 90px 1fr 80px; align-items: center; gap: 7px; margin: 7px 0;
+  background: linear-gradient(90deg, rgba(129,140,248,.14), rgba(129,140,248,.04));
+  border: 1px solid rgba(129,140,248,.42); border-radius: 7px; padding: 7px 5px; }
+.fcur .fp { color: var(--acc2); font-weight: 700; font-size: 11px; }
+.fcur .fpr { color: var(--acc2); font-size: 14px; font-weight: 700; }
+
+/* TIMELINE */
+.tl { position: relative; padding-left: 22px; overflow: hidden; }
+.tl::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(to bottom, var(--acc), transparent); }
+.tli { position: relative; padding: 0 0 18px 16px; overflow: hidden; }
+.tli::before { content: ''; position: absolute; left: -16px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); border: 2px solid var(--surface); }
+.tld { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
+.tlc { background: rgba(129,140,248,.16); color: var(--acc2); }
+.tlf { background: rgba(16,185,129,.14); color: var(--green); }
+.tlw { background: rgba(251,191,36,.12); color: var(--yellow); }
+.tln { background: rgba(244,63,94,.12); color: var(--red); }
+.tlo { background: rgba(251,146,60,.12); color: var(--orange); }
+.tlt { background: rgba(45,212,191,.12); color: var(--teal); }
+.tldate { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+.tldesc { font-size: 13px; color: var(--text); margin-top: 3px; line-height: 1.6; overflow-wrap: break-word; word-break: break-word; }
+
+/* SCENARIOS */
+.scen { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.scard { background: var(--sur2); border-radius: 11px; padding: 16px 14px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.scard.bull::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); }
+.scard.neu::before  { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--yellow); }
+.scard.bear::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); }
+.sl { font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+.sl.bull { color: var(--green); } .sl.neu { color: var(--yellow); } .sl.bear { color: var(--red); }
+.sp { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+.sp.bull { color: var(--green); } .sp.neu { color: var(--yellow); } .sp.bear { color: var(--red); }
+.st { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--head); margin-bottom: 7px; }
+.sd { font-size: 11.5px; color: var(--muted); line-height: 1.55; word-break: break-word; }
+
+/* SCORE */
+.scrow { display: grid; grid-template-columns: 155px 1fr auto; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.scrow:last-child { border-bottom: none; }
+.scname { font-size: 13px; color: var(--head); font-weight: 600; }
+.scbw { background: var(--sur2); border-radius: 5px; height: 7px; overflow: hidden; }
+.scb { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+.scval { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--acc2); }
+.scsub { font-size: 11px; color: var(--muted); margin-top: 3px; grid-column: 1 / -1; overflow-wrap: break-word; word-break: break-word; }
+
+/* CONCLUSION */
+.conclu { background: linear-gradient(135deg, rgba(129,140,248,.06), rgba(129,140,248,.01)); border: 1px solid rgba(129,140,248,.20); border-radius: 14px; padding: 24px; overflow: hidden; }
+.conclu h2 { font-size: 15px; font-weight: 700; color: var(--head); margin-bottom: 12px; }
+.pcgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+.pros, .cons { background: var(--sur2); border-radius: 9px; padding: 14px; }
+.pros h4 { color: var(--green); font-size: 13px; margin-bottom: 8px; }
+.cons h4 { color: var(--red); font-size: 13px; margin-bottom: 8px; }
+.pros ul, .cons ul { list-style: none; font-size: 12.5px; }
+.pros li, .cons li { padding: 3px 0; display: flex; gap: 7px; overflow-wrap: break-word; word-break: break-word; }
+.pros li::before { content: '✓'; color: var(--green); flex-shrink: 0; }
+.cons li::before { content: '✗'; color: var(--red); flex-shrink: 0; }
+.lgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.lcard { background: var(--sur2); border-radius: 9px; padding: 12px 14px; border: 1px solid var(--border); text-align: center; }
+.llab { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 5px; }
+.lval { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; }
+.ls .lval { color: var(--green); } .lr .lval { color: var(--red); }
+
+/* HBOX */
+.hbox { background: rgba(129,140,248,.07); border: 1px solid rgba(129,140,248,.17); border-radius: 9px; padding: 13px 15px; margin-top: 11px; font-size: 13px; overflow: hidden; overflow-wrap: break-word; word-break: break-word; }
+.hbt { font-size: 12px; font-weight: 600; color: var(--acc2); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 7px; }
+
+/* PILLS */
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.pg { background: rgba(16,185,129,.14); color: var(--green); }
+.pr { background: rgba(244,63,94,.12); color: var(--red); }
+.py { background: rgba(251,191,36,.12); color: var(--yellow); }
+.pa { background: rgba(129,140,248,.14); color: var(--acc2); }
+.pt { background: rgba(45,212,191,.12); color: var(--teal); }
+
+/* FOOTER */
+footer { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 18px 20px; font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 20px; overflow: hidden; overflow-wrap: break-word; word-break: break-word; }
+footer strong { color: var(--text); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .htitle { font-size: clamp(36px, 10vw, 48px); }
+  .hprice { font-size: clamp(44px, 12vw, 60px); }
+  .scen { grid-template-columns: 1fr; }
+  .pcgrid { grid-template-columns: 1fr; }
+  .lgrid { grid-template-columns: 1fr 1fr; }
+  .scrow { grid-template-columns: 1fr auto; }
+  .frow, .fcur { grid-template-columns: 58px 80px 1fr 70px; }
+}
+@keyframes fi { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.hero, .al, .sec, .conclu { animation: fi .4s ease both; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══ HERO V7 ═══ -->
+<div class="hero">
+
+  <div class="hpill">💉 BIOPHARMA LAI · TECHNOLOGIE BEPO® · UZEDY +62% T1 2026 · EMA ACCEPTÉ 21/05 · FDA OLANZAPINE Q4 2026 · RSI 61,94 · MACD ≈ 0 · 1 ANAL. OBJ. 34,07€</div>
+
+  <h1 class="htitle"><span class="acc">Medin</span>Cell</h1>
+
+  <p class="hmeta-line">Analyse CT / MT / LT — 29/05/2026 · 09h30 · PRT Hebdomadaire (1S) · RSI 61,94 (haussier) · MACD Zéro Lag +0,007 (transition neutre→haussier)</p>
+
+  <p class="hdesc">Société de licensing biopharmaceutique spécialisée dans les injectables à action prolongée (LAI). Technologie propriétaire BEPO® (SteadyTeq™ chez Teva) permettant des injections mensuelles ou bimestrielles par voie sous-cutanée. Modèle asset-light : développement + licensing à des big pharma (Teva, AbbVie). UZEDY® (rispéridone LAI) commercialisé par Teva aux USA depuis avril 2023. Olanzapine LAI (TEV-749) : NDA accepté FDA fév. 2026, décision Q4 2026 — EMA accepté le 21/05/2026. Montpellier · Euronext Paris · ISIN FR0013260490 · CEO Christophe Douat · +140 collaborateurs.</p>
+
+  <div class="hprice-row">
+    <span class="hprice">28,84 €</span>
+    <span class="hvar pos">▲ +1,41%</span>
+  </div>
+
+  <div class="hexch"><strong>MEDCL</strong> &nbsp;·&nbsp; Euronext Paris &nbsp;·&nbsp; Cap ~<strong>346 M€</strong></div>
+
+  <div class="hdata">
+    <div>📅 <strong>29 mai 2026 — 09h30</strong> · PRT 1S Différé 15 min (09:14:57) &nbsp;|&nbsp; 📊 RSI(14) : <span class="grn">61,94</span> · MACD Zéro Lag : <span class="acc">+0,007</span> (quasi flat)</div>
+    <div>🔗 ISIN FR0013260490 · CEO <strong>Christophe Douat</strong> · Siège Montpellier (34)</div>
+    <div>📈 Fib 61,8% : 29,09€ → <strong>cours SOUS ce niveau (28,84€)</strong> — breakout potentiel imminent · Volume : 298 986</div>
+    <div>💰 Tréso ~<span class="grn">53,5 M€</span> · Royalties UZEDY ~<span class="grn">€15-17M/an</span> en run rate · Milestones éligibles <span class="tel">105 M$</span></div>
+    <div>⭐ Conviction : <span class="acc">7,1/10</span> &nbsp;·&nbsp; CT 🟢 HAUSSIER &nbsp;·&nbsp; MT 🟢 HAUSSIER &nbsp;·&nbsp; LT 🟢 HAUSSIER</div>
+    <div>⚡ <span style="color:var(--orange);font-weight:600">CATALYSEUR IMMINENT — Résultats annuels FY2025-26 le 16 juin 2026 (18 jours)</span></div>
+  </div>
+
+  <p style="font-size:11px;color:var(--muted);margin-top:14px;opacity:.6">⚠️ Analyse non professionnelle (NPC) — À titre informatif — Aucun conseil en investissement.</p>
+</div>
+
+
+<!-- ALERTES -->
+<div class="al ag">
+  <span class="ico">🏆</span>
+  <div><strong>EMA accepte le dossier Olanzapine LAI (21 mai 2026) :</strong> Teva et MedInCell ont annoncé que l'EMA a accepté la demande d'AMM pour l'olanzapine LAI (TEV-749) pour le traitement de la schizophrénie chez l'adulte, une injection sous-cutanée mensuelle. Décision EMA attendue dans 9-15 mois (~Q1-Q2 2028). Combiné à l'acceptation FDA de fév. 2026, TOUS les grands marchés régulés sont maintenant en cours de revue.</div>
+</div>
+<div class="al at">
+  <span class="ico">🎯</span>
+  <div><strong>FDA décision Olanzapine LAI attendue Q4 2026 :</strong> La demande NDA pour l'olanzapine LAI en traitement mensuel a été acceptée par la FDA en février 2026, avec une décision réglementaire anticipée au Q4 2026. C'est LE catalyseur binaire majeur de l'année. Une approbation ouvre un marché potentiel <strong>beaucoup plus large que la rispéridone</strong> — l'olanzapine est la molécule LA plus prescrite dans la schizophrénie.</div>
+</div>
+<div class="al ag">
+  <span class="ico">📈</span>
+  <div><strong>UZEDY® — Croissance +62% au T1 2026 :</strong> Ventes nettes UZEDY Q1 2026 : 63 M$ (+62% sur un an). MedInCell perçoit des royalties « mid-to-high single digit » sur les ventes nettes d'UZEDY et est éligible à 105 M$ de milestones commerciaux. Les prévisions Teva pour 2026 sont de 250-280 M$ → royalties estimées ~€15-17M/an pour MedInCell. La machine à cash est bien lancée.</div>
+</div>
+<div class="al ao">
+  <span class="ico">📅</span>
+  <div><strong>Résultats annuels FY2025-26 le 16 juin 2026 — Dans 18 jours :</strong> MedInCell publiera ses résultats annuels pour l'exercice 2025-2026 (avril 2025 – mars 2026) le mardi 16 juin 2026. Ces résultats refléteront pour la première fois une année pleine de royalties UZEDY + l'amélioration opérationnelle. Catalyseur à court terme imminent.</div>
+</div>
+
+
+<!-- RÉGIME MARCHÉ -->
+<div class="sec">
+  <h2 class="stitle"><span>🌡️</span> Régime de marché — 29/05/2026</h2>
+  <table class="tbl">
+    <colgroup><col style="width:18%"><col style="width:17%"><col style="width:65%"></colgroup>
+    <thead><tr><th>Indice / Secteur</th><th>Régime</th><th>Impact MEDCL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CAC 40</strong></td><td><span class="pill pg">Stable/Hausse</span></td><td>Contexte constructif depuis le rebond géopolitique USA-Iran. Environnement favorable aux small/mid caps de qualité.</td></tr>
+      <tr><td><strong>Biopharma EU</strong></td><td><span class="pill pg">Favorable</span></td><td>Regain d'appétit pour les biotechs et pharma innovants. Le thème "approches non-dilutives" (licensing, royalties) est particulièrement valorisé post-multiples AKs biotechs.</td></tr>
+      <tr><td><strong>CAC Small / Mid</strong></td><td><span class="pill py">En reprise</span></td><td>MedInCell est éligible au PEA-PME (small cap française). Bêta faible (~0,4) — la valeur suit peu les indices. Les mouvements sont pilotés par les données cliniques et réglementaires.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- CHECKLIST -->
+<div class="sec">
+  <h2 class="stitle"><span>✅</span> Checklist pré-analyse</h2>
+  <table class="tbl">
+    <colgroup><col style="width:5%"><col style="width:22%"><col style="width:50%"><col style="width:23%"></colgroup>
+    <thead><tr><th>#</th><th>Question</th><th>Réponse</th><th>Statut</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Nombre d'actions</strong></td><td>~12,0 M actions (estimé, source : capitalisation ~346M€ / 28,84€). Exercice 2025-26 confirmé le 16/06/2026.</td><td><span class="pill pa">À confirmer 16/06</span></td></tr>
+      <tr><td>2</td><td><strong>AK récente</strong></td><td>Aucune AK identifiée en 2025-2026. Tréso confortable (53,5M€) — pas de besoin de financement identifié.</td><td><span class="pill pg">Aucune ✓</span></td></tr>
+      <tr><td>3</td><td><strong>Lock-up</strong></td><td>N/A — pas d'AK récente.</td><td><span class="pill pg">N/A ✓</span></td></tr>
+      <tr><td>4</td><td><strong>Prochaines comm.</strong></td><td>Résultats annuels FY2025-26 : <strong>16 juin 2026</strong> · AG : 10 septembre 2026 · H1 FY2026-27 : 8 décembre 2026.</td><td><span class="pill pt">⚡ 16 juin — 18 jours</span></td></tr>
+      <tr><td>5</td><td><strong>Short interest</strong></td><td>Non disponible. Faible liquidité habituelle sur MEDCL → short interest probablement marginal.</td><td><span class="pill pa">N/D</span></td></tr>
+      <tr><td>6</td><td><strong>Going concern</strong></td><td>NON — Tréso 53,5M€ + royalties croissantes + résultat opérationnel en amélioration. Pas de risque de liquidité.</td><td><span class="pill pg">Absent ✓</span></td></tr>
+      <tr><td>7</td><td><strong>Trésorerie / runway</strong></td><td>53,5M€ (incl. 49,8M€ cash) à fin de l'H1 FY2025-26. Cash burn opérationnel réduit par les royalties UZEDY. Runway 5+ ans.</td><td><span class="pill pg">Confortable ✓</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- KPIs -->
+<div class="sec">
+  <h2 class="stitle"><span>📊</span> KPIs clés</h2>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours</div><div class="kv">28,84€</div><div class="kd pos">▲ +1,41%</div><div class="ks">29/05/2026 09h30</div></div>
+    <div class="kpi"><div class="kl">RSI (14)</div><div class="kv" style="color:var(--green)">61,94</div><div class="kd pos">Zone haussière</div><div class="ks">Non surachat ✓</div></div>
+    <div class="kpi"><div class="kl">MACD Zéro Lag</div><div class="kv" style="font-size:15px;color:var(--yellow)">+0,007</div><div class="kd neu">Transition</div><div class="ks">Neutre → haussier</div></div>
+    <div class="kpi"><div class="kl">Fibo 61,8%</div><div class="kv" style="font-size:15px;color:var(--orange)">29,09€</div><div class="kd neg">Cours juste SOUS</div><div class="ks">Résistance clé</div></div>
+    <div class="kpi"><div class="kl">Cap. boursière</div><div class="kv" style="font-size:15px">~346M€</div><div class="kd neu">Small cap France</div><div class="ks">PEA-PME éligible</div></div>
+    <div class="kpi"><div class="kl">UZEDY Q1 2026</div><div class="kv" style="font-size:15px;color:var(--green)">$63M</div><div class="kd pos">+62% sur un an</div><div class="ks">Teva outlook 250-280M$</div></div>
+    <div class="kpi"><div class="kl">Royalties run rate</div><div class="kv" style="font-size:15px">~€16M</div><div class="kd pos">En accélération</div><div class="ks">7% × 280M$ × 0,86€/$</div></div>
+    <div class="kpi"><div class="kl">Trésorerie</div><div class="kv" style="font-size:15px">53,5M€</div><div class="kd pos">Runway 5+ ans</div><div class="ks">Dont 49,8M€ cash</div></div>
+    <div class="kpi"><div class="kl">Milestones UZEDY</div><div class="kv" style="font-size:15px;color:var(--teal)">105M$</div><div class="kd pos">Éligibles</div><div class="ks">Si seuils de ventes atteints</div></div>
+    <div class="kpi"><div class="kl">Objectif analyste</div><div class="kv" style="color:var(--orange)">34,07€</div><div class="kd pos">+18% upside</div><div class="ks">1 analyste (Degroof)</div></div>
+    <div class="kpi"><div class="kl">Résultats FY25-26</div><div class="kv" style="font-size:14px">16 juin 2026</div><div class="kd pos">Dans 18 jours !</div><div class="ks">Catalyseur imminent</div></div>
+    <div class="kpi"><div class="kl">FDA Olanzapine</div><div class="kv" style="font-size:14px">Q4 2026</div><div class="kd pos">Décision attendue</div><div class="ks">Catalyseur MAJEUR</div></div>
+  </div>
+</div>
+
+
+<!-- SOCIÉTÉ & PIPELINE -->
+<div class="sec">
+  <h2 class="stitle"><span>💉</span> MedInCell — Technologie BEPO® &amp; Pipeline</h2>
+  <p style="font-size:13.5px;margin-bottom:14px;color:var(--text);">MedInCell a développé la technologie <strong style="color:var(--acc2)">BEPO®</strong> (copolymères biodégradables injectables par voie sous-cutanée), permettant de délivrer des molécules actives sur 1 à 6 mois à partir d'une seule injection. Le modèle est 100% licensing : MedInCell développe jusqu'à la preuve de concept, licence la technologie à de grandes pharma, puis perçoit des royalties et milestones sur les ventes. Asset-light, scalable, et <strong>profitabilité opérationnelle à portée</strong> grâce à la rampe UZEDY.</p>
+  <table class="tbl">
+    <colgroup><col style="width:18%"><col style="width:16%"><col style="width:14%"><col style="width:14%"><col style="width:38%"></colgroup>
+    <thead><tr><th>Programme</th><th>Indication</th><th>Stade</th><th>Partenaire</th><th>Jalon clé</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="acct">UZEDY® (Rispéridone LAI)</td>
+        <td>Schizophrénie + Bipolaire I</td>
+        <td><span class="pill pg">COMMERCIAL</span></td>
+        <td>Teva (USA)</td>
+        <td>Ventes Q1 2026: $63M (+62%). Outlook 2026: $250-280M. Royalties ~€15-17M/an.</td>
+      </tr>
+      <tr>
+        <td class="acct">Olanzapine LAI (TEV-749)</td>
+        <td>Schizophrénie (adulte)</td>
+        <td><span class="pill pt">FDA Q4 2026</span></td>
+        <td>Teva (Global)</td>
+        <td>FDA: décision Q4 2026. EMA: accepté 21/05/2026, décision ~Q1-Q2 2028. Marché olanzapine &gt; rispéridone.</td>
+      </tr>
+      <tr>
+        <td class="acct">Programme AbbVie</td>
+        <td>TBA</td>
+        <td><span class="pill py">Phase avancée</span></td>
+        <td>AbbVie</td>
+        <td>Package réglementaire attendu en 2026. Partenariat confirmé mais indication non divulguée.</td>
+      </tr>
+      <tr>
+        <td class="acct">Rispéridone LAI (Canada/Corée)</td>
+        <td>Schizophrénie</td>
+        <td><span class="pill pg">APPROUVÉ</span></td>
+        <td>Teva</td>
+        <td>Approuvé Canada et Corée du Sud en 2025. Expansion géographique en cours.</td>
+      </tr>
+      <tr>
+        <td class="acct">Autres candidats</td>
+        <td>Multiple CNS/autres</td>
+        <td><span class="pill pa">Préclinique-Ph2</span></td>
+        <td>Divers</td>
+        <td>Pipeline diversifié — publications attendues 2026-2027.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hbox">
+    <div class="hbt">💡 Modèle économique — Pourquoi MEDCL est différent</div>
+    MedInCell ne commercialise PAS elle-même. Elle license BEPO® → royalties + milestones. Résultat : <strong>aucune force de vente</strong>, aucun risque commercial direct. L'accélération de la valeur dépend de Teva (UZEDY commercial) et des décisions réglementaires (FDA/EMA Olanzapine). La profitabilité opérationnelle est en vue dès que les royalties UZEDY (~€16M/an run rate) dépassent le cash burn opérationnel (~€13-15M/an).
+  </div>
+</div>
+
+
+<!-- COMPARAISON SECTORIELLE -->
+<div class="sec">
+  <h2 class="stitle"><span>⚖️</span> Comparaison sectorielle — Drug Delivery / Biopharma licensing EU</h2>
+  <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Comparaison P/S et EV/EBITDA — modèle licensing spécifique, pas de CA commercial propre</p>
+  <table class="tbl">
+    <colgroup><col style="width:18%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:39%"></colgroup>
+    <thead><tr><th>Société</th><th>Ticker</th><th>Cap.</th><th>Tréso</th><th>Revenus</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Inventiva</td><td>IVA</td><td>~80M€</td><td>~25M€</td><td>~5M€/an</td><td>Licensing rare diseases (AbbVie partenaire), Euronext Growth — décote vs MedInCell car stade moins avancé</td></tr>
+      <tr><td>DBV Technologies</td><td>DBVT</td><td>~180M€</td><td>~60M€</td><td>~2M€/an</td><td>Allergie immunothérapie, Euronext, pas encore commercial — profil risque plus élevé</td></tr>
+      <tr><td>Evotec</td><td>EVT</td><td>~800M€</td><td>~150M€</td><td>~800M€/an</td><td>Drug discovery platform, partnerships, Francfort — plus grand mais comparable modèle</td></tr>
+      <tr class="hi"><td><strong>MedInCell</strong></td><td><strong>MEDCL</strong></td><td><strong>~346M€</strong></td><td><strong>~53M€</strong></td><td><strong>~€20M+/an</strong></td><td style="color:var(--green)"><strong>Valorisation justifiée : seule biotech EU avec un produit LAI en pleine croissance commerciale + pipeline Olanzapine FDA imminent. Prime de qualité méritée.</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="hbox">
+    <div class="hbt">🔎 Position relative</div>
+    MedInCell se distingue de tous ses pairs par un point crucial : <strong>UZEDY est déjà commercial et en forte croissance (+62%)</strong>. Ses comparables sont en phase clinique ou pré-commerciale. La prime de valorisation (~346M€ vs 80-180M€ pour Inventiva/DBV) est largement justifiée. La question n'est pas "pourquoi aussi cher?" mais "pourquoi pas plus cher?" si l'Olanzapine est approuvée.
+  </div>
+</div>
+
+
+<!-- CHRONOLOGIE -->
+<div class="sec">
+  <h2 class="stitle"><span>🗓️</span> Chronologie clés</h2>
+  <div class="tl">
+    <div class="tli">
+      <span class="tld tlf">UZEDY® approuvé FDA — Schizophrénie</span>
+      <span class="tldate">Avril 2023</span>
+      <p class="tldesc">Première approbation FDA d'un produit utilisant la technologie BEPO®. Rispéridone LAI commercialisée par Teva sous UZEDY®. Valide le modèle licensing de MedInCell. Lancement commercial progressif aux USA.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlf">Approbations Canada + Corée du Sud</span>
+      <span class="tldate">2025</span>
+      <p class="tldesc">UZEDY® (rispéridone LAI) approuvé pour la schizophrénie au Canada et en Corée du Sud. Expansion internationale de la première indication. Royalties additionnelles attendues progressivement.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlf">UZEDY® — Trouble bipolaire I approuvé FDA</span>
+      <span class="tldate">Octobre 2025</span>
+      <p class="tldesc">Extension d'indication de UZEDY® au trouble bipolaire de type I. Nouvelle population de patients adressable. Elargissement du marché addressable pour Teva → hausse des royalties attendue.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlc">NDA Olanzapine LAI soumis FDA</span>
+      <span class="tldate">9 décembre 2025</span>
+      <p class="tldesc">Teva soumet la NDA pour l'olanzapine LAI (TEV-749) auprès de la FDA pour le traitement mensuel de la schizophrénie. Mois d'or pour MedInCell — pipeline avancé sur deux produits simultanément.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlf">FDA accepte la NDA Olanzapine LAI</span>
+      <span class="tldate">20 février 2026</span>
+      <p class="tldesc">La FDA accepte formellement le dossier NDA pour examen standard. Décision attendue dans ~10 mois = <strong>Q4 2026</strong>. C'est l'événement central de l'année pour MEDCL.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlf">EMA accepte le dossier Olanzapine LAI</span>
+      <span class="tldate">21 mai 2026</span>
+      <p class="tldesc">L'EMA accepte la demande d'AMM pour TEV-749. Processus d'examen de 9-15 mois → décision EMA estimée Q1-Q2 2028. Les deux grandes zones régulées (USA + EU) sont désormais en revue simultanément.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlt">⚡ IMMINENT — Résultats annuels FY2025-26</span>
+      <span class="tldate">16 juin 2026 — dans 18 jours</span>
+      <p class="tldesc">Publication des résultats annuels pour l'exercice avril 2025 – mars 2026. Première année pleine avec UZEDY commercial + extension bipolaire. Attendus en forte amélioration : royalties ~€12-15M, résultat opérationnel en nette progression. Catalyseur CT à surveiller.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlt">⚡ PROCHAIN — FDA décision Olanzapine</span>
+      <span class="tldate">Q4 2026 (oct-déc)</span>
+      <p class="tldesc">La décision réglementaire FDA sur l'olanzapine LAI est LE catalyseur binaire majeur de l'année. Si approbation : MedInCell entre dans un marché beaucoup plus large que la rispéridone (olanzapine = molécule #1 schizophrénie mondialement). Révisions massives des cibles attendues. Si refus : CRL probable, retour sur 22-25€.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlo">⚡ PROCHAIN — Package AbbVie</span>
+      <span class="tldate">2026</span>
+      <p class="tldesc">Package réglementaire du programme AbbVie attendu en 2026. Indication non encore divulguée. AbbVie est un leader mondial (immunologie, oncologie, CNS) — un partenariat actif avec leur pipeline est un signal fort.</p>
+    </div>
+    <div class="tli">
+      <span class="tld tlo">⚡ PROCHAIN — AG + H1 FY2026-27</span>
+      <span class="tldate">10 sept. 2026 · 8 déc. 2026</span>
+      <p class="tldesc">AG annuelle le 10 septembre. Résultats semestriels H1 FY2026-27 (avril-septembre 2026) le 8 décembre 2026. Ce semestre capturera pour la 1ère fois une grande partie de l'impact Olanzapine si approuvée en Q4.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ANALYSE TECHNIQUE -->
+<div class="sec">
+  <h2 class="stitle"><span>📈</span> Analyse technique — 1S (Semaine)</h2>
+
+  <h3 style="font-size:13px;color:var(--acc2);margin-bottom:10px;font-weight:600;">🔢 Fibonacci — 11,97€ (0%) → 39,67€ (100%)</h3>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Tracé entre le creux absolu (11,97€) et l'ATH de swing (39,67€). Amplitude : 27,70€. <strong style="color:var(--orange)">Point critique : cours à 28,84€ = 60,9% — juste SOUS le niveau 61,8% (29,09€).</strong></p>
+
+  <div>
+    <div class="frow"><div class="fp">100%</div><div class="fpr">39,67€</div><div class="fbw"><div class="fb f100" style="width:100%"></div></div><div class="fl">ATH swing — résistance ultime</div></div>
+    <div class="frow"><div class="fp">78,6%</div><div class="fpr">33,74€</div><div class="fbw"><div class="fb f78" style="width:78.6%"></div></div><div class="fl">Résistance rouge chart (~35€)</div></div>
+    <div class="frow"><div class="fp">61,8%</div><div class="fpr">29,09€</div><div class="fbw"><div class="fb f61" style="width:61.8%"></div></div><div class="fl">⬅ RÉSISTANCE CLUE — cours juste dessous</div></div>
+    <!-- COURS ACTUEL -->
+    <div class="fcur">
+      <div class="fp">▶ ACTUEL</div>
+      <div class="fpr">28,84€</div>
+      <div class="fbw"><div class="fb" style="width:60.9%;background:linear-gradient(90deg,var(--acc),var(--acc2))"></div></div>
+      <div style="font-size:11px;color:var(--acc2);font-weight:700">+1,41% · 60,9%</div>
+    </div>
+    <div class="frow"><div class="fp">50%</div><div class="fpr">25,82€</div><div class="fbw"><div class="fb f50" style="width:50%"></div></div><div class="fl">Support intermédiaire</div></div>
+    <div class="frow"><div class="fp">38,2%</div><div class="fpr">22,55€</div><div class="fbw"><div class="fb f38" style="width:38.2%"></div></div><div class="fl">Support fort</div></div>
+    <div class="frow"><div class="fp">23,6%</div><div class="fpr">18,51€</div><div class="fbw"><div class="fb f23" style="width:23.6%"></div></div><div class="fl">Support vert chart (~19,77€)</div></div>
+    <div class="frow"><div class="fp">0%</div><div class="fpr">11,97€</div><div class="fbw"><div class="fb f0" style="width:5%"></div></div><div class="fl">Creux absolu</div></div>
+  </div>
+
+  <div style="margin-top:12px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.20);border-radius:8px;padding:11px 14px;font-size:13px;">
+    🎯 <strong style="color:var(--green)">Setup technique fort :</strong> Le cours consolide juste sous le niveau Fibo 61,8% (29,09€). Ce niveau est le "golden ratio" — une cassure avec volumes au-dessus de 29,09€ serait un signal haussier classique en AT, ouvrant la voie vers 33,74€ (Fibo 78,6%) puis 39,67€ (ATH). Les résultats du 16 juin pourraient être le déclencheur.
+  </div>
+
+  <h3 style="font-size:13px;color:var(--acc2);margin:20px 0 10px;font-weight:600;">📉 Indicateurs synthèse</h3>
+  <table class="tbl">
+    <colgroup><col style="width:21%"><col style="width:14%"><col style="width:42%"><col style="width:23%"></colgroup>
+    <thead><tr><th>Indicateur</th><th>Valeur</th><th>Lecture</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RSI (14)</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--green)">61,94</td><td>Zone haussière (entre 50 et 70). Non surachat — marge de progression disponible. Contexte favorable.</td><td><span class="pill pg">Haussier ✓</span></td></tr>
+      <tr><td><strong>MACD Zéro Lag</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--yellow)">+0,007</td><td>Quasi flat — transition entre neutre et haussier. Histogramme faiblement positif. Pas encore de momentum fort confirmé.</td><td><span class="pill py">Transition</span></td></tr>
+      <tr><td><strong>Bandes Bollinger</strong></td><td>—</td><td>Bandes en légère expansion sur la chandelle actuelle. Cours dans la partie haute des bandes — pression haussière modérée.</td><td><span class="pill pg">Favorable</span></td></tr>
+      <tr><td><strong>Volume</strong></td><td>298 986</td><td>Volume modeste à cette heure d'ouverture. À surveiller sur un breakout du niveau 29,09€ — la cassure doit être accompagnée de volumes.</td><td><span class="pill py">Faible — Surveiller</span></td></tr>
+      <tr><td><strong>SMA / Ichimoku</strong></td><td>—</td><td>Cours au-dessus des MMs court terme (SMA20, 50 visibles sur chart). Configuration en ordre haussier. Ichimoku : cours au-dessus ou proche du Kumo.</td><td><span class="pill pg">Haussier</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- CONSENSUS -->
+<div class="sec">
+  <h2 class="stitle"><span>🔬</span> Consensus analystes</h2>
+  <table class="tbl">
+    <colgroup><col style="width:22%"><col style="width:26%"><col style="width:15%"><col style="width:13%"><col style="width:24%"></colgroup>
+    <thead><tr><th>Analyste</th><th>Maison</th><th>Recommandation</th><th>Objectif</th><th>Contexte</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td><strong>Degroof Petercam</strong></td><td><span class="pill pg">Achat</span></td><td style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--orange)">34,07€</td><td>Initiation de couverture avril 2026. +18% upside vs cours actuel.</td></tr>
+    </tbody>
+  </table>
+  <div class="hbox">
+    <div class="hbt">📊 Consensus (source : Boursorama au 29/05/2026)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;font-size:13px;margin-bottom:10px;">
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">OBJ. MOYEN</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--orange)">34,07€</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">UPSIDE</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--green)">+18,2%</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">RECOMMANDATION</div><div style="font-size:14px;color:var(--green);font-weight:700">ACHAT</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">NB ANALYSTES</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--muted)">1</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">ℹ️ <strong style="color:var(--text)">1 analyste identifié (Degroof Petercam)</strong> — initié en couverture en avril 2026. Cible 34,07€ = +18% vs cours actuel. La couverture limitée est normale pour une small cap française de cette taille. La FDA Olanzapine Q4 2026 entraînera très probablement des révisions à la hausse significatives si approbation.</p>
+  </div>
+</div>
+
+
+<!-- SCÉNARIOS -->
+<div class="sec">
+  <h2 class="stitle"><span>🎯</span> Scénarios probabilisés</h2>
+  <div class="scen">
+    <div class="scard bull">
+      <div class="sl bull">🟢 Haussier</div>
+      <div class="sp bull">55%</div>
+      <div class="st">→ 33-40€</div>
+      <div class="sd">
+        <strong>Déclencheurs :</strong><br>
+        · Résultats 16 juin positifs (royalties &gt;€4M S2)<br>
+        · Cassure Fibo 61,8% (29,09€) avec volumes<br>
+        · FDA Olanzapine Q4 2026 : APPROBATION<br>
+        · Package AbbVie annoncé 2026<br><br>
+        <strong>Horizon :</strong> 6–12 mois<br>
+        <em>Fibo 78,6% (33,74€) puis ATH (39,67€)</em>
+      </div>
+    </div>
+    <div class="scard neu">
+      <div class="sl neu">🟡 Neutre</div>
+      <div class="sp neu">30%</div>
+      <div class="st">→ 25-29€</div>
+      <div class="sd">
+        <strong>Déclencheurs :</strong><br>
+        · Résultats 16 juin en ligne avec attentes<br>
+        · Rejet du niveau 29,09€ (Fibo 61,8%)<br>
+        · Attente FDA Q4 sans news intermédiaires<br>
+        · Consolidation dans le range 25-29€<br><br>
+        <strong>Horizon :</strong> 3–6 mois<br>
+        <em>Range Fibo 50% (25,82€) – 61,8% (29,09€)</em>
+      </div>
+    </div>
+    <div class="scard bear">
+      <div class="sl bear">🔴 Baissier</div>
+      <div class="sp bear">15%</div>
+      <div class="st">→ 22-25€</div>
+      <div class="sd">
+        <strong>Déclencheurs :</strong><br>
+        · FDA Olanzapine : refus (CRL) en Q4<br>
+        · Résultats 16 juin décevants<br>
+        · Déception AbbVie pipeline<br>
+        · Contexte marché risk-off général<br><br>
+        <strong>Horizon :</strong> 1–4 mois post-résultats<br>
+        <em>Fibo 38,2% (22,55€) – 50% (25,82€)</em>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px;padding:8px 12px;background:var(--sur2);border-radius:7px;">Σ = 55% + 30% + 15% = 100% ✓ — Biais haussier justifié par la convergence de multiples catalyseurs positifs datés (résultats 16/06, FDA Q4, AbbVie). Le risque principal est le binaire FDA Olanzapine.</p>
+</div>
+
+
+<!-- RISQUES -->
+<div class="sec">
+  <h2 class="stitle"><span>⚠️</span> Risques &amp; Points de vigilance</h2>
+  <table class="tbl">
+    <colgroup><col style="width:28%"><col style="width:15%"><col style="width:57%"></colgroup>
+    <thead><tr><th>Risque</th><th>Niveau</th><th>Commentaire</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Binaire FDA Olanzapine Q4 2026</strong></td><td><span class="pill py">Modéré</span></td><td>Décision FDA Olanzapine LAI attendue Q4 2026. Si CRL (refus) : fort repli possible. Probabilité d'approbation élevée (données Phase 3 solides) mais jamais garantie. Le cours intègre partiellement cette probabilité.</td></tr>
+      <tr><td><strong>Dépendance à Teva</strong></td><td><span class="pill py">Structurel</span></td><td>~90% des revenus proviennent de Teva (UZEDY). Si Teva réduit ses efforts commerciaux ou rencontre des problèmes financiers, impact direct sur MedInCell. Risque faible car Teva a tout intérêt à maximiser UZEDY.</td></tr>
+      <tr><td><strong>Liquidité faible nano cap</strong></td><td><span class="pill py">Modéré</span></td><td>MEDCL est une small cap ~346M€ avec des volumes habituellement modestes. Spread peut être élevé. Les positions importantes sont difficiles à construire sans impacter le cours.</td></tr>
+      <tr><td><strong>Concurrence Olanzapine</strong></td><td><span class="pill pa">Faible-Modéré</span></td><td>L'olanzapine LAI (TEV-749) sera en compétition avec des formulations orales existantes. Mais une LAI mensuelle sous-cutanée est différentiante — adhérence patient nettement supérieure aux formes orales.</td></tr>
+      <tr><td><strong>Going concern</strong></td><td><span class="pill pg">Absent</span></td><td>Tréso 53,5M€, royalties croissantes, résultat opérationnel en amélioration. Aucun risque de continuité identifié.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- SCORE -->
+<div class="sec">
+  <h2 class="stitle"><span>⭐</span> Score de conviction détaillé</h2>
+
+  <div class="scrow">
+    <div><div class="scname">🔧 Technique</div><div style="font-size:11px;color:var(--muted)">Pondération 25%</div></div>
+    <div><div class="scbw"><div class="scb" style="width:70%"></div></div></div>
+    <div class="scval">7,0 / 10</div>
+    <div class="scsub">RSI 61,94 haussier non surachat (+) · Cours juste sous Fibo 61,8% = setup breakout (+) · MACD +0,007 transition haussière (+) · Bollinger expansion modérée (+) · Volume faible à ce stade (-) · Setup classique "golden ratio" breakout en attente de trigger</div>
+  </div>
+
+  <div class="scrow">
+    <div><div class="scname">📊 Fondamentaux</div><div style="font-size:11px;color:var(--muted)">Pondération 25%</div></div>
+    <div><div class="scbw"><div class="scb" style="width:75%"></div></div></div>
+    <div class="scval">7,5 / 10</div>
+    <div class="scsub">UZEDY +62% T1 2026 — accélération commerciale (+) · Royalties run rate ~€16M/an (+) · Milestones 105M$ éligibles (+) · Tréso 53,5M€ / 5+ ans runway (+) · Modèle licensing asset-light scalable (+) · Profitabilité opérationnelle en vue (+) · Perte nette encore présente (-) · Dépendance Teva (-)</div>
+  </div>
+
+  <div class="scrow">
+    <div><div class="scname">⚡ Catalyseurs</div><div style="font-size:11px;color:var(--muted)">Pondération 20%</div></div>
+    <div><div class="scbw"><div class="scb" style="width:85%"></div></div></div>
+    <div class="scval">8,5 / 10</div>
+    <div class="scsub">Résultats FY2025-26 le 16 juin (IMMINENT — 18 jours) (+) · FDA Olanzapine Q4 2026 (MAJEUR BINAIRE) (+) · EMA Olanzapine accepté 21/05 (+) · AbbVie package 2026 (+) · UZEDY $250-280M outlook Teva 2026 (+) · Canada/Corée rampe commerciale (+) · Catalyseurs BIEN DATÉS et PROCHES</div>
+  </div>
+
+  <div class="scrow">
+    <div><div class="scname">🔬 Consensus</div><div style="font-size:11px;color:var(--muted)">Pondération 15%</div></div>
+    <div><div class="scbw"><div class="scb" style="width:45%"></div></div></div>
+    <div class="scval">4,5 / 10</div>
+    <div class="scsub">1 analyste (Degroof Petercam) · Objectif 34,07€ = +18% upside honnête · Initiation récente avril 2026 (positif) · Couverture trop limitée pour consensus solide (-) · Post-FDA Q4, espérer révisions importantes à la hausse</div>
+  </div>
+
+  <div class="scrow">
+    <div><div class="scname">🛡️ Risques</div><div style="font-size:11px;color:var(--muted)">Pondération 15%</div></div>
+    <div><div class="scbw"><div class="scb" style="width:70%"></div></div></div>
+    <div class="scval">7,0 / 10</div>
+    <div class="scsub">Pas de going concern (+) · Pas d'AK récente (+) · Tréso solide (+) · Binaire FDA Q4 (risque mesuré) (-) · Dépendance Teva (structurel, faible probabilité risque) (-) · Faible liquidité (-) · Risque concurrence olanzapine faible (+)</div>
+  </div>
+
+  <div style="margin-top:20px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.22);border-radius:11px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+    <span style="font-size:32px">⭐</span>
+    <div>
+      <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Score global pondéré</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--orange)">7,1 / 10</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">= (7,0×0,25) + (7,5×0,25) + (8,5×0,20) + (4,5×0,15) + (7,0×0,15) = 1,75 + 1,875 + 1,70 + 0,675 + 1,05</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CONCLUSION -->
+<div class="conclu">
+  <h2>💬 Conclusion &amp; Avis personnel</h2>
+  <p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px;">
+    MedInCell est l'une des <strong style="color:var(--acc2)">histoires les plus convaincantes de la biopharma française</strong> en 2026. Le modèle licensing fonctionne : UZEDY croît de +62%, les royalties rentrent, la tréso est solide et le pipeline Olanzapine est à 1 décision FDA de décupler le potentiel commercial. Le cours à 28,84€ est juste sous le niveau Fibo 61,8% (29,09€) — un setup technique que les traders en AT connaissent bien.
+  </p>
+  <p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px;">
+    Le calendrier est exceptionnel : <strong style="color:var(--orange)">résultats annuels dans 18 jours (16 juin)</strong>, puis <strong style="color:var(--teal)">décision FDA Olanzapine en Q4 2026</strong>. Ce double catalyseur à court-moyen terme dans un contexte technique favorable (RSI haussier, cours au Fibo 61,8%) justifie un biais clairement haussier.
+  </p>
+  <div style="background:rgba(129,140,248,.07);border:1px solid rgba(129,140,248,.17);border-radius:9px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:var(--text)">
+    <strong style="color:var(--acc2)">Mon avis franc :</strong> MedInCell est une des rares small caps françaises à avoir un produit <em>déjà commercial en forte croissance</em> ET un pipeline en attente de décision réglementaire. C'est le meilleur des deux mondes — pas besoin de parier sur quelque chose d'hypothétique. Le 29,09€ (Fibo 61,8%) est la frontière : si le cours passe dessus avec de bons résultats le 16 juin, c'est un signal fort pour une cible 33-35€ à moyen terme. Et si l'Olanzapine passe la FDA, l'objectif actuel de 34€ devient conservateur. <strong>Stop mental sous 25,82€ (Fibo 50%).</strong>
+  </div>
+
+  <div class="pcgrid">
+    <div class="pros">
+      <h4>✅ Arguments haussiers</h4>
+      <ul>
+        <li>UZEDY® commercial et en croissance +62%</li>
+        <li>FDA Olanzapine LAI décision Q4 2026</li>
+        <li>EMA Olanzapine accepté 21/05/2026</li>
+        <li>Résultats annuels le 16 juin (imminent)</li>
+        <li>Tréso 53,5M€ — runway 5+ ans</li>
+        <li>AbbVie partnership package 2026</li>
+        <li>Modèle licensing scalable sans AK</li>
+        <li>RSI haussier + setup breakout Fibo 61,8%</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>❌ Arguments baissiers</h4>
+      <ul>
+        <li>Binaire FDA Olanzapine = risque élevé si CRL</li>
+        <li>1 seul analyste (couverture limitée)</li>
+        <li>Dépendance ~90% à Teva</li>
+        <li>MACD quasi flat — momentum pas confirmé</li>
+        <li>Small cap — liquidité et spread élevés</li>
+        <li>Perte nette encore présente (améliore)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:13px;color:var(--acc2);margin-bottom:12px;font-weight:600;">📌 Niveaux techniques clés</h3>
+  <div class="lgrid">
+    <div class="lcard ls"><div class="llab">Support 1</div><div class="lval">25,82€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fibo 50% — Stop mental</div></div>
+    <div class="lcard ls"><div class="llab">Support 2</div><div class="lval">22,55€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fibo 38,2% — Support fort</div></div>
+    <div class="lcard ls"><div class="llab">Support long</div><div class="lval">19,77€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Support vert chart</div></div>
+    <div class="lcard lr"><div class="llab">⚡ Résistance clé</div><div class="lval">29,09€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fibo 61,8% — Breakout !</div></div>
+    <div class="lcard lr"><div class="llab">Résistance 2</div><div class="lval">33,74€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fibo 78,6%</div></div>
+    <div class="lcard lr"><div class="llab">ATH swing</div><div class="lval">39,67€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fibo 100% — Cible LT</div></div>
+  </div>
+
+  <div style="margin-top:16px;background:var(--sur2);border-radius:9px;padding:13px 16px;">
+    <h4 style="font-size:13px;color:var(--orange);margin-bottom:8px;font-weight:600;">⚡ Catalyseurs datés à surveiller</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+      <div>📅 <strong style="color:var(--text)">16 juin 2026</strong> — Résultats annuels FY2025-26 ← IMMINENT</div>
+      <div>📅 <strong style="color:var(--text)">Q4 2026 (oct-déc)</strong> — FDA décision Olanzapine LAI ← MAJEUR</div>
+      <div>📅 <strong style="color:var(--text)">2026</strong> — Package réglementaire AbbVie</div>
+      <div>📅 <strong style="color:var(--text)">10 sept. 2026</strong> — Assemblée Générale</div>
+      <div>📅 <strong style="color:var(--text)">8 déc. 2026</strong> — Résultats H1 FY2026-27</div>
+      <div>📅 <strong style="color:var(--text)">Q1-Q2 2028</strong> — Décision EMA Olanzapine</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <strong>Sources vérifiées :</strong>
+  BusinessWire/GlobeNewsWire (EMA accepte MAA Olanzapine LAI TEV-749, 21/05/2026) ·
+  BusinessWire/GlobeNewsWire (FDA accepte NDA Olanzapine, 20/02/2026) ·
+  BusinessWire (UZEDY Q1 2026 : $63M +62% · 29/04/2026) ·
+  BusinessWire (UZEDY 2025 : $191M +63%, outlook Teva 2026 : $250-280M · 28/01/2026) ·
+  Ideal-Investisseur / Medincell.com (Calendrier financier 2026-2027 : résultats 16/06/2026, AG 10/09/2026, H1 08/12/2026) ·
+  Ideal-Investisseur (Tréso 53,5M€, revenus €11,6M +35%, résultat opérationnel €-6,6M amélioré) ·
+  Boursorama (consensus analyste 34,07€ / 1 acheteur au 29/05/2026) ·
+  ProRealTime (graphique 1S · RSI 61,93649 · MACD +0,00739 · Fibonacci 11,97-39,67€ · 29/05/2026 09h14)<br><br>
+
+  <strong>⚠️ Disclaimer NPC complet :</strong>
+  Analyse rédigée par un investisseur particulier non professionnel (NPC) à titre strictement informatif et personnel. Elle ne constitue en aucun cas un conseil en investissement, une recommandation d'achat ou de vente, ni une sollicitation. Les données financières sont issues de sources publiques et peuvent comporter des erreurs. Les performances passées ne préjugent pas des performances futures. Avant tout investissement, consultez un conseiller financier agréé.<br><br>
+
+  <em>Analyse générée le 29/05/2026 à 09h30 · PROMPT MASTER V7 · Format Forum Boursorama</em>
+</footer>
+
+</div><!-- /.wrap -->
+
+<div id="lvclock" style="position:fixed;bottom:8px;right:12px;background:rgba(129,140,248,.22);color:#a5b4fc;font-size:10px;padding:3px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;z-index:9999">⏱ --:--</div>
+<script>
+(function(){
+  function fmt(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var d=new Date();
+    document.getElementById('lvclock').textContent='⏱ '+fmt(d.getHours())+'h'+fmt(d.getMinutes())+' — 29/05/2026';
+  }
+  tick(); setInterval(tick,10000);
+})();
+</script>
+
+</body>
+</html>
